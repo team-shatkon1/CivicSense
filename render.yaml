@@ -1,0 +1,58 @@
+services:
+  # Single full-stack Web Service serving React frontend + Express API + Socket.IO on one origin
+  - type: web
+    name: civicsense
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run start -w server
+    healthCheckPath: /api/v1/ping
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_CLIENT
+        value: "true"
+      - key: USE_IN_MEMORY_MONGO
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: KEEP_ALIVE_ENABLED
+        value: "true"
+      - key: KEEP_ALIVE_INTERVAL_MIN
+        value: "12"
+      - key: DEMO_MODE
+        value: "true"
+      - key: ALLOW_DEMO_LOGIN
+        value: "true"
+      - key: STORAGE_PROVIDER
+        value: cloudinary
+      - key: WEATHER_PROVIDER
+        value: open-meteo
+      - key: GEOCODING_PROVIDER
+        value: nominatim
+      - key: GEMINI_MODEL
+        value: gemini-2.0-flash
+      - key: VITE_DEMO_MODE
+        value: "true"
+      - key: VITE_MAP_TILE_URL
+        value: https://tile.openstreetmap.org/{z}/{x}/{y}.png
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CSRF_SECRET
+        generateValue: true
+      # Required secret — paste your MongoDB Atlas URI in the Render Dashboard
+      - key: MONGODB_URI
+        sync: false
+      # Optional secrets — leave blank to use honest local/rule-based fallbacks
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false

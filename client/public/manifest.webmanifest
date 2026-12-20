@@ -1,0 +1,17 @@
+{
+  "name": "CivicSense — Civic Infrastructure Monitoring",
+  "short_name": "CivicSense",
+  "description": "See the problem. Predict the risk. Fix the city.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F8FA",
+  "theme_color": "#0F766E",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

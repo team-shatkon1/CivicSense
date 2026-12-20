@@ -1,0 +1,17 @@
+node_modules
+dist
+build
+.env
+.env.local
+.env.*.local
+*.log
+npm-debug.log*
+server/uploads/*
+!server/uploads/samples
+!server/uploads/samples/**
+coverage
+.playwright
+playwright-report
+test-results
+.DS_Store
+Thumbs.db
